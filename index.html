@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Svala — Native IPTV Player for iPhone & Apple TV</title>
+  <meta name="description" content="Svala is a fast, native IPTV player built for iPhone and Apple TV with seamless iCloud sync." />
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --surface: #131722;
+      --surface-border: #232a3b;
+      --text: #f3f5f8;
+      --muted: #9aa4b8;
+      --accent: #3b82f6;
+      --accent-hover: #60a5fa;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent-hover);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(11, 13, 18, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--surface-border);
+      z-index: 10;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 68px;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #93c5fd, #2563eb);
+      box-shadow: 0 0 12px rgba(59, 130, 246, 0.8);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 96px 0 72px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      color: var(--accent-hover);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      max-width: 600px;
+      margin: 0 auto 36px;
+      color: var(--muted);
+      font-size: 1.15rem;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+      padding: 14px 28px;
+      border-radius: 12px;
+      font-size: 1rem;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .cta-btn:hover {
+      background: var(--accent-hover);
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+
+    /* Features */
+    section {
+      padding: 64px 0;
+    }
+
+    h2 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      margin-bottom: 36px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Disclaimer */
+    .disclaimer {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--surface-border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 32px;
+    }
+
+    .disclaimer strong {
+      color: var(--text);
+    }
+
+    /* Support & Privacy */
+    .content-box {
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      border-radius: var(--radius);
+      padding: 36px;
+    }
+
+    .content-box h3 {
+      font-size: 1.15rem;
+      margin-top: 24px;
+      margin-bottom: 8px;
+    }
+
+    .content-box h3:first-child {
+      margin-top: 0;
+    }
+
+    .content-box p,
+    .content-box li {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .content-box ul {
+      padding-left: 20px;
+      margin-top: 8px;
+      margin-bottom: 12px;
+    }
+
+    .content-box li {
+      margin-bottom: 6px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--surface-border);
+      padding: 36px 0;
+      margin-top: 48px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 600px) {
+      .nav-links {
+        gap: 14px;
+        font-size: 0.85rem;
+      }
+      .hero {
+        padding: 64px 0 48px;
+      }
+      .content-box {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <nav>
+        <a href="#" class="logo">
+          <span class="logo-dot"></span>
+          Svala
+        </a>
+        <div class="nav-links">
+          <a href="#features">Features</a>
+          <a href="#support">Support</a>
+          <a href="#privacy">Privacy</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="badge">For iPhone &amp; Apple TV</div>
+      <h1>Your playlists, effortlessly on every screen.</h1>
+      <p>
+        Svala is a fast, native media player built for iOS and tvOS. Add your own playlists on iPhone and watch them sync instantly to Apple TV via iCloud.
+      </p>
+      <a href="#support" class="cta-btn">Coming Soon on the App Store</a>
+    </section>
+
+    <!-- Features -->
+    <section id="features">
+      <h2>Built for speed and simplicity</h2>
+      <p class="section-subtitle">Designed from the ground up with SwiftUI for a native Apple experience.</p>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Instant iCloud Sync</h3>
+          <p>Set up your playlist once on iPhone. Svala securely syncs your sources to Apple TV within seconds using your private iCloud database.</p>
+        </div>
+        <div class="card">
+          <h3>M3U &amp; Xtream Codes</h3>
+          <p>Full support for standard M3U playlists and Xtream Codes API with fast local caching for smooth browsing.</p>
+        </div>
+        <div class="card">
+          <h3>Native Playback</h3>
+          <p>Hardware-accelerated playback tailored for iOS and tvOS with clean controls, EPG support, and zero clutter.</p>
+        </div>
+      </div>
+
+      <div class="disclaimer">
+        <strong>Important Notice:</strong> Svala is strictly a media player application. Svala does not provide, host, sell, or include any TV channels, playlists, or media content. Users must supply their own legal content and playlists.
+      </div>
+    </section>
+
+    <!-- Support -->
+    <section id="support">
+      <h2>Support</h2>
+      <p class="section-subtitle">Need help setting up Svala or have a question?</p>
+
+      <div class="content-box">
+        <h3>Contact Us</h3>
+        <p>
+          For technical support, bug reports, or general inquiries, please email us at
+          <a href="mailto:support@svalatv.com">support@svalatv.com</a>. We typically respond within 1–2 business days.
+        </p>
+
+        <h3>Common Questions</h3>
+        <ul>
+          <li><strong>How do I sync my playlist to Apple TV?</strong> Make sure you are signed into the same Apple ID with iCloud enabled on both your iPhone and Apple TV. Sources added on iPhone appear automatically on Apple TV.</li>
+          <li><strong>Does Svala include any channels?</strong> No. Svala is a bring-your-own-playlist player and does not provide any content.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Privacy Policy -->
+    <section id="privacy">
+      <h2>Privacy Policy</h2>
+      <p class="section-subtitle">Last updated: December 2026</p>
+
+      <div class="content-box">
+        <h3>1. Data Collection</h3>
+        <p>
+          Svala respects your privacy. We do not collect, store, sell, or share any personal data, viewing history, or playlist information on external servers.
+        </p>
+
+        <h3>2. iCloud Synchronization</h3>
+        <p>
+          If you use iCloud sync, your playlist configurations and app preferences are stored exclusively in your private Apple iCloud (CloudKit) database. The developer has no access to this data.
+        </p>
+
+        <h3>3. Third-Party Services</h3>
+        <p>
+          When you load a playlist or stream media, your device connects directly to the server URL you provided. Svala does not route your streams through any intermediary servers.
+        </p>
+
+        <h3>4. Contact</h3>
+        <p>
+          If you have any questions regarding this Privacy Policy, please contact <a href="mailto:support@svalatv.com">support@svalatv.com</a>.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      &copy; 2026 Svala. All rights reserved.
+    </div>
+  </footer>
+
+</body>
+</html>
