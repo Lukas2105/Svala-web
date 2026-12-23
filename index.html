@@ -1,378 +1,121 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Svala — Native IPTV Player for iPhone & Apple TV</title>
-  <meta name="description" content="Svala is a fast, native IPTV player built for iPhone and Apple TV with seamless iCloud sync." />
-  <style>
-    :root {
-      --bg: #0b0d12;
-      --surface: #131722;
-      --surface-border: #232a3b;
-      --text: #f3f5f8;
-      --muted: #9aa4b8;
-      --accent: #3b82f6;
-      --accent-hover: #60a5fa;
-      --radius: 16px;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    a {
-      color: var(--accent-hover);
-      text-decoration: none;
-    }
-
-    a:hover {
-      text-decoration: underline;
-    }
-
-    .container {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    /* Header */
-    header {
-      position: sticky;
-      top: 0;
-      background: rgba(11, 13, 18, 0.85);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--surface-border);
-      z-index: 10;
-    }
-
-    nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      height: 68px;
-    }
-
-    .logo {
-      font-size: 1.25rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .logo-dot {
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #93c5fd, #2563eb);
-      box-shadow: 0 0 12px rgba(59, 130, 246, 0.8);
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 24px;
-      font-size: 0.95rem;
-    }
-
-    .nav-links a {
-      color: var(--muted);
-      transition: color 0.2s;
-    }
-
-    .nav-links a:hover {
-      color: var(--text);
-      text-decoration: none;
-    }
-
-    /* Hero */
-    .hero {
-      padding: 96px 0 72px;
-      text-align: center;
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(59, 130, 246, 0.12);
-      border: 1px solid rgba(59, 130, 246, 0.3);
-      color: var(--accent-hover);
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 24px;
-    }
-
-    h1 {
-      font-size: clamp(2.4rem, 5vw, 3.8rem);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.1;
-      margin-bottom: 20px;
-    }
-
-    .hero p {
-      max-width: 600px;
-      margin: 0 auto 36px;
-      color: var(--muted);
-      font-size: 1.15rem;
-    }
-
-    .cta-btn {
-      display: inline-block;
-      background: var(--accent);
-      color: #ffffff;
-      font-weight: 600;
-      padding: 14px 28px;
-      border-radius: 12px;
-      font-size: 1rem;
-      transition: background 0.2s, transform 0.15s;
-    }
-
-    .cta-btn:hover {
-      background: var(--accent-hover);
-      text-decoration: none;
-      transform: translateY(-1px);
-    }
-
-    /* Features */
-    section {
-      padding: 64px 0;
-    }
-
-    h2 {
-      font-size: 1.8rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 12px;
-    }
-
-    .section-subtitle {
-      color: var(--muted);
-      margin-bottom: 36px;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 20px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--surface-border);
-      border-radius: var(--radius);
-      padding: 28px;
-    }
-
-    .card h3 {
-      font-size: 1.1rem;
-      margin-bottom: 8px;
-    }
-
-    .card p {
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    /* Disclaimer */
-    .disclaimer {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--surface-border);
-      border-radius: var(--radius);
-      padding: 20px 24px;
-      font-size: 0.9rem;
-      color: var(--muted);
-      margin-top: 32px;
-    }
-
-    .disclaimer strong {
-      color: var(--text);
-    }
-
-    /* Support & Privacy */
-    .content-box {
-      background: var(--surface);
-      border: 1px solid var(--surface-border);
-      border-radius: var(--radius);
-      padding: 36px;
-    }
-
-    .content-box h3 {
-      font-size: 1.15rem;
-      margin-top: 24px;
-      margin-bottom: 8px;
-    }
-
-    .content-box h3:first-child {
-      margin-top: 0;
-    }
-
-    .content-box p,
-    .content-box li {
-      color: var(--muted);
-      font-size: 0.96rem;
-    }
-
-    .content-box ul {
-      padding-left: 20px;
-      margin-top: 8px;
-      margin-bottom: 12px;
-    }
-
-    .content-box li {
-      margin-bottom: 6px;
-    }
-
-    /* Footer */
-    footer {
-      border-top: 1px solid var(--surface-border);
-      padding: 36px 0;
-      margin-top: 48px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    @media (max-width: 600px) {
-      .nav-links {
-        gap: 14px;
-        font-size: 0.85rem;
-      }
-      .hero {
-        padding: 64px 0 48px;
-      }
-      .content-box {
-        padding: 24px;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Svala. IPTV player for Apple TV, iPhone and iPad</title>
+<meta name="description" content="Svala turns the TV service or playlist you already have into a library with pictures, a TV guide and your place in every series. For Apple TV, iPhone and iPad. No account, no ads.">
+<meta name="theme-color" content="#0b0c0c">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://svalatv.com/">
+<link rel="alternate" hreflang="en" href="https://svalatv.com/">
+<link rel="alternate" hreflang="sv" href="https://svalatv.com/sv/">
+<link rel="alternate" hreflang="x-default" href="https://svalatv.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Svala">
+<meta property="og:title" content="Svala. IPTV player for Apple TV, iPhone and iPad">
+<meta property="og:description" content="Svala turns the TV service or playlist you already have into a library with pictures, a TV guide and your place in every series. For Apple TV, iPhone and iPad. No account, no ads.">
+<meta property="og:url" content="https://svalatv.com/">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://svalatv.com/assets/share-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css?06a6a52e">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Svala", "url": "https://svalatv.com/", "description": "Svala turns the TV service or playlist you already have into a library with pictures, a TV guide and your place in every series. For Apple TV, iPhone and iPad. No account, no ads.", "applicationCategory": "MultimediaApplication", "operatingSystem": "tvOS 17.4, iOS 17.4, iPadOS 17.4", "inLanguage": ["en", "sv"], "image": "https://svalatv.com/assets/share-en.jpg"}</script>
 </head>
 <body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="wrap bar">
+  <a class="brand" href="/"><svg viewBox="-32 -22 64 47" aria-hidden="true"><path fill="#f2f0e3" d="M-31-21-5-7.5 5 3.5-6.5 24-9.5.5z"/><path fill="#e0b870" d="M-5-7.5 31-20.5 12.5 11 5 3.5z"/></svg>svala</a>
+  <nav aria-label="Pages"><a href="/#features" class="wide">What it does</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a></nav>
+  <a href="/sv/" lang="sv" hreflang="sv">Svenska</a>
+</header>
 
-  <header>
-    <div class="container">
-      <nav>
-        <a href="#" class="logo">
-          <span class="logo-dot"></span>
-          Svala
-        </a>
-        <div class="nav-links">
-          <a href="#features">Features</a>
-          <a href="#support">Support</a>
-          <a href="#privacy">Privacy</a>
-        </div>
-      </nav>
-    </div>
-  </header>
+<main id="content">
+<div class="wrap intro">
+  <h1>Your channels and films, the way they should look.</h1>
+  <div class="intro-side"><p class="lead">Svala is an IPTV player for Apple TV, iPhone and iPad. Add the service or playlist you already have and it becomes a library: posters, a guide, and your place in everything you have started.</p><p class="soon">Coming soon to the App Store</p></div>
+</div>
 
-  <main class="container">
-    <!-- Hero -->
-    <section class="hero">
-      <div class="badge">For iPhone &amp; Apple TV</div>
-      <h1>Your playlists, effortlessly on every screen.</h1>
-      <p>
-        Svala is a fast, native media player built for iOS and tvOS. Add your own playlists on iPhone and watch them sync instantly to Apple TV via iCloud.
-      </p>
-      <a href="#support" class="cta-btn">Coming Soon on the App Store</a>
-    </section>
+<style>#v-home:checked~.devices .view-home,#v-home:checked~.devices .light-home{opacity:1}#v-home:checked~.choices [for=v-home]{color:var(--ink)}#v-home:checked~.choices [for=v-home]::after{transform:none}#v-home:focus-visible~.choices [for=v-home]{outline:2px solid var(--amber);outline-offset:4px;border-radius:4px}#v-home:checked~.captions .say-home{opacity:1;visibility:visible}#v-live:checked~.devices .view-live,#v-live:checked~.devices .light-live{opacity:1}#v-live:checked~.choices [for=v-live]{color:var(--ink)}#v-live:checked~.choices [for=v-live]::after{transform:none}#v-live:focus-visible~.choices [for=v-live]{outline:2px solid var(--amber);outline-offset:4px;border-radius:4px}#v-live:checked~.captions .say-live{opacity:1;visibility:visible}#v-guide:checked~.devices .view-guide,#v-guide:checked~.devices .light-guide{opacity:1}#v-guide:checked~.choices [for=v-guide]{color:var(--ink)}#v-guide:checked~.choices [for=v-guide]::after{transform:none}#v-guide:focus-visible~.choices [for=v-guide]{outline:2px solid var(--amber);outline-offset:4px;border-radius:4px}#v-guide:checked~.captions .say-guide{opacity:1;visibility:visible}#v-film:checked~.devices .view-film,#v-film:checked~.devices .light-film{opacity:1}#v-film:checked~.choices [for=v-film]{color:var(--ink)}#v-film:checked~.choices [for=v-film]::after{transform:none}#v-film:focus-visible~.choices [for=v-film]{outline:2px solid var(--amber);outline-offset:4px;border-radius:4px}#v-film:checked~.captions .say-film{opacity:1;visibility:visible}#v-series:checked~.devices .view-series,#v-series:checked~.devices .light-series{opacity:1}#v-series:checked~.choices [for=v-series]{color:var(--ink)}#v-series:checked~.choices [for=v-series]::after{transform:none}#v-series:focus-visible~.choices [for=v-series]{outline:2px solid var(--amber);outline-offset:4px;border-radius:4px}#v-series:checked~.captions .say-series{opacity:1;visibility:visible}#v-player:checked~.devices .view-player,#v-player:checked~.devices .light-player{opacity:1}#v-player:checked~.choices [for=v-player]{color:var(--ink)}#v-player:checked~.choices [for=v-player]::after{transform:none}#v-player:focus-visible~.choices [for=v-player]{outline:2px solid var(--amber);outline-offset:4px;border-radius:4px}#v-player:checked~.captions .say-player{opacity:1;visibility:visible}#v-profiles:checked~.devices .view-profiles,#v-profiles:checked~.devices .light-profiles{opacity:1}#v-profiles:checked~.choices [for=v-profiles]{color:var(--ink)}#v-profiles:checked~.choices [for=v-profiles]::after{transform:none}#v-profiles:focus-visible~.choices [for=v-profiles]{outline:2px solid var(--amber);outline-offset:4px;border-radius:4px}#v-profiles:checked~.captions .say-profiles{opacity:1;visibility:visible}#v-player:checked~.devices .phone{opacity:0;transform:translateY(5%)}</style>
+<form class="wrap"><fieldset class="theatre">
+  <legend class="sr">Choose what the television shows</legend>
+  <input type="radio" name="view" id="v-home" checked><input type="radio" name="view" id="v-live"><input type="radio" name="view" id="v-guide"><input type="radio" name="view" id="v-film"><input type="radio" name="view" id="v-series"><input type="radio" name="view" id="v-player"><input type="radio" name="view" id="v-profiles">
+  <div class="devices">
+    <div class="lights" aria-hidden="true"><i class="light light-home" style="background-image:url(data:image/webp;base64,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)"></i><i class="light light-live" style="background-image:url(data:image/webp;base64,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)"></i><i class="light light-guide" style="background-image:url(data:image/webp;base64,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)"></i><i class="light light-film" style="background-image:url(data:image/webp;base64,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)"></i><i class="light light-series" style="background-image:url(data:image/webp;base64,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)"></i><i class="light light-player" style="background-image:url(data:image/webp;base64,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)"></i><i class="light light-profiles" style="background-image:url(data:image/webp;base64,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)"></i></div>
+    <div class="tv"><div class="screen"><div class="view view-home"><picture><source type="image/avif" srcset="/assets/img/en/tv-home-860.avif 860w, /assets/img/en/tv-home-1500.avif 1500w, /assets/img/en/tv-home-2400.avif 2400w" sizes="(max-width: 700px) 100vw, (max-width: 1380px) 90vw, 1240px"><img src="/assets/img/en/tv-home-1500.webp" srcset="/assets/img/en/tv-home-860.webp 860w, /assets/img/en/tv-home-1500.webp 1500w, /assets/img/en/tv-home-2400.webp 2400w" sizes="(max-width: 700px) 100vw, (max-width: 1380px) 90vw, 1240px" width="3840" height="2160" alt="Svala on Apple TV: Home, with the film Northern Silence across the whole screen and a row of started titles below." fetchpriority="high"></picture></div><div class="view view-live"><picture><source type="image/avif" srcset="/assets/img/en/tv-live-860.avif 860w, /assets/img/en/tv-live-1500.avif 1500w, /assets/img/en/tv-live-2400.avif 2400w" sizes="(max-width: 700px) 100vw, (max-width: 1380px) 90vw, 1240px"><img src="/assets/img/en/tv-live-1500.webp" srcset="/assets/img/en/tv-live-860.webp 860w, /assets/img/en/tv-live-1500.webp 1500w, /assets/img/en/tv-live-2400.webp 2400w" sizes="(max-width: 700px) 100vw, (max-width: 1380px) 90vw, 1240px" width="3840" height="2160" alt="Live TV on Apple TV: a list of channels with the current programme and the next one." decoding="async" loading="lazy" fetchpriority="low"></picture></div><div class="view view-guide"><picture><source type="image/avif" srcset="/assets/img/en/tv-guide-860.avif 860w, /assets/img/en/tv-guide-1500.avif 1500w, /assets/img/en/tv-guide-2400.avif 2400w" sizes="(max-width: 700px) 100vw, (max-width: 1380px) 90vw, 1240px"><img src="/assets/img/en/tv-guide-1500.webp" srcset="/assets/img/en/tv-guide-860.webp 860w, /assets/img/en/tv-guide-1500.webp 1500w, /assets/img/en/tv-guide-2400.webp 2400w" sizes="(max-width: 700px) 100vw, (max-width: 1380px) 90vw, 1240px" width="3840" height="2160" alt="The TV guide on Apple TV: channels down the side and the evening’s programmes along the clock." decoding="async" loading="lazy" fetchpriority="low"></picture></div><div class="view view-film"><picture><source type="image/avif" srcset="/assets/img/en/tv-film-860.avif 860w, /assets/img/en/tv-film-1500.avif 1500w, /assets/img/en/tv-film-2400.avif 2400w" sizes="(max-width: 700px) 100vw, (max-width: 1380px) 90vw, 1240px"><img src="/assets/img/en/tv-film-1500.webp" srcset="/assets/img/en/tv-film-860.webp 860w, /assets/img/en/tv-film-1500.webp 1500w, /assets/img/en/tv-film-2400.webp 2400w" sizes="(max-width: 700px) 100vw, (max-width: 1380px) 90vw, 1240px" width="3840" height="2160" alt="A film’s page on Apple TV: Deep Field, with a planet and its rings filling the screen." decoding="async" loading="lazy" fetchpriority="low"></picture></div><div class="view view-series"><picture><source type="image/avif" srcset="/assets/img/en/tv-series-860.avif 860w, /assets/img/en/tv-series-1500.avif 1500w, /assets/img/en/tv-series-2400.avif 2400w" sizes="(max-width: 700px) 100vw, (max-width: 1380px) 90vw, 1240px"><img src="/assets/img/en/tv-series-1500.webp" srcset="/assets/img/en/tv-series-860.webp 860w, /assets/img/en/tv-series-1500.webp 1500w, /assets/img/en/tv-series-2400.webp 2400w" sizes="(max-width: 700px) 100vw, (max-width: 1380px) 90vw, 1240px" width="3840" height="2160" alt="A series on Apple TV: Fjord, with a button that carries on at season 2, episode 4." decoding="async" loading="lazy" fetchpriority="low"></picture></div><div class="view view-player"><picture><source type="image/avif" srcset="/assets/img/en/tv-player-860.avif 860w, /assets/img/en/tv-player-1500.avif 1500w, /assets/img/en/tv-player-2400.avif 2400w" sizes="(max-width: 700px) 100vw, (max-width: 1380px) 90vw, 1240px"><img src="/assets/img/en/tv-player-1500.webp" srcset="/assets/img/en/tv-player-860.webp 860w, /assets/img/en/tv-player-1500.webp 1500w, /assets/img/en/tv-player-2400.webp 2400w" sizes="(max-width: 700px) 100vw, (max-width: 1380px) 90vw, 1240px" width="3840" height="2160" alt="The player on Apple TV: a film with its timeline and buttons at the bottom." decoding="async" loading="lazy" fetchpriority="low"></picture></div><div class="view view-profiles"><picture><source type="image/avif" srcset="/assets/img/en/tv-profiles-860.avif 860w, /assets/img/en/tv-profiles-1500.avif 1500w, /assets/img/en/tv-profiles-2400.avif 2400w" sizes="(max-width: 700px) 100vw, (max-width: 1380px) 90vw, 1240px"><img src="/assets/img/en/tv-profiles-1500.webp" srcset="/assets/img/en/tv-profiles-860.webp 860w, /assets/img/en/tv-profiles-1500.webp 1500w, /assets/img/en/tv-profiles-2400.webp 2400w" sizes="(max-width: 700px) 100vw, (max-width: 1380px) 90vw, 1240px" width="3840" height="2160" alt="Who’s watching? on Apple TV: four profiles with animals, one of them marked Kids." decoding="async" loading="lazy" fetchpriority="low"></picture></div></div></div>
+    <div class="phone"><div class="screen"><div class="view view-home"><picture><source type="image/avif" srcset="/assets/img/en/phone-home-330.avif 330w, /assets/img/en/phone-home-660.avif 660w" sizes="(max-width: 700px) 52vw, (max-width: 1380px) 18vw, 236px"><img src="/assets/img/en/phone-home-660.webp" srcset="/assets/img/en/phone-home-330.webp 330w, /assets/img/en/phone-home-660.webp 660w" sizes="(max-width: 700px) 52vw, (max-width: 1380px) 18vw, 236px" width="1206" height="2622" alt="The same Home on an iPhone." fetchpriority="high"></picture></div><div class="view view-live"><picture><source type="image/avif" srcset="/assets/img/en/phone-live-330.avif 330w, /assets/img/en/phone-live-660.avif 660w" sizes="(max-width: 700px) 52vw, (max-width: 1380px) 18vw, 236px"><img src="/assets/img/en/phone-live-660.webp" srcset="/assets/img/en/phone-live-330.webp 330w, /assets/img/en/phone-live-660.webp 660w" sizes="(max-width: 700px) 52vw, (max-width: 1380px) 18vw, 236px" width="1206" height="2622" alt="The same channels on an iPhone." decoding="async" loading="lazy" fetchpriority="low"></picture></div><div class="view view-guide"><picture><source type="image/avif" srcset="/assets/img/en/phone-guide-330.avif 330w, /assets/img/en/phone-guide-660.avif 660w" sizes="(max-width: 700px) 52vw, (max-width: 1380px) 18vw, 236px"><img src="/assets/img/en/phone-guide-660.webp" srcset="/assets/img/en/phone-guide-330.webp 330w, /assets/img/en/phone-guide-660.webp 660w" sizes="(max-width: 700px) 52vw, (max-width: 1380px) 18vw, 236px" width="1206" height="2622" alt="The TV guide on an iPhone." decoding="async" loading="lazy" fetchpriority="low"></picture></div><div class="view view-film"><picture><source type="image/avif" srcset="/assets/img/en/phone-film-330.avif 330w, /assets/img/en/phone-film-660.avif 660w" sizes="(max-width: 700px) 52vw, (max-width: 1380px) 18vw, 236px"><img src="/assets/img/en/phone-film-660.webp" srcset="/assets/img/en/phone-film-330.webp 330w, /assets/img/en/phone-film-660.webp 660w" sizes="(max-width: 700px) 52vw, (max-width: 1380px) 18vw, 236px" width="1206" height="2622" alt="The same film’s page on an iPhone." decoding="async" loading="lazy" fetchpriority="low"></picture></div><div class="view view-series"><picture><source type="image/avif" srcset="/assets/img/en/phone-series-330.avif 330w, /assets/img/en/phone-series-660.avif 660w" sizes="(max-width: 700px) 52vw, (max-width: 1380px) 18vw, 236px"><img src="/assets/img/en/phone-series-660.webp" srcset="/assets/img/en/phone-series-330.webp 330w, /assets/img/en/phone-series-660.webp 660w" sizes="(max-width: 700px) 52vw, (max-width: 1380px) 18vw, 236px" width="1206" height="2622" alt="The episodes of the same series on an iPhone, with pictures." decoding="async" loading="lazy" fetchpriority="low"></picture></div><div class="view view-profiles"><picture><source type="image/avif" srcset="/assets/img/en/phone-profiles-330.avif 330w, /assets/img/en/phone-profiles-660.avif 660w" sizes="(max-width: 700px) 52vw, (max-width: 1380px) 18vw, 236px"><img src="/assets/img/en/phone-profiles-660.webp" srcset="/assets/img/en/phone-profiles-330.webp 330w, /assets/img/en/phone-profiles-660.webp 660w" sizes="(max-width: 700px) 52vw, (max-width: 1380px) 18vw, 236px" width="1206" height="2622" alt="The same profiles on an iPhone." decoding="async" loading="lazy" fetchpriority="low"></picture></div></div></div>
+  </div>
+  <div class="choices"><label for="v-home">Home</label><label for="v-live">Live TV</label><label for="v-guide">TV guide</label><label for="v-film">A film</label><label for="v-series">A series</label><label for="v-player">The player</label><label for="v-profiles">Profiles</label></div>
+  <div class="captions" aria-live="polite"><p class="say-home">Starts with what you were watching. Then new episodes, new films and your channels.</p><p class="say-live">Every channel with what is on right now, how far it has come and what follows.</p><p class="say-guide">The whole evening on one page. From your provider’s guide, or one you choose yourself.</p><p class="say-film">Plot, cast, trailer, the versions you have and more films like it.</p><p class="say-series">Seasons and episodes in order. The next one is always ready.</p><p class="say-player">Sound, subtitles and picture within reach. Then it gets out of the way.</p><p class="say-profiles">Everyone has a list of their own. The children have only what you chose.</p></div>
+</fieldset></form>
 
-    <!-- Features -->
-    <section id="features">
-      <h2>Built for speed and simplicity</h2>
-      <p class="section-subtitle">Designed from the ground up with SwiftUI for a native Apple experience.</p>
+<section class="wrap section sorting" id="features">
+  <div class="head"><h2><span>A list goes in.</span> <span>A library comes out.</span></h2><p class="lead">A playlist is thousands of rows with codes, duplicates and three spellings of the same film. Svala tidies the names, puts the copies of a film together, finds pictures and plot, and plays the version that suits your language and your connection.</p></div>
+  <div class="sorter">
+    <div class="rows" role="img" aria-label="Part of a playlist, as a provider sends it"><ol aria-hidden="true"><li data-f=northern class=on><i>#EXTINF:-1,</i>4K-EN - Northern Silence (2025)</li><li data-f=keeper><i>#EXTINF:-1,</i>SE | The Last Keeper (2023)</li><li data-f=meridian><i>#EXTINF:-1,</i>4K-EN - Red Meridian (2026)</li><li><i>#EXTINF:-1,</i>SE: AURORA 1 HD</li><li data-f=northern class=on><i>#EXTINF:-1,</i>Northern Silence (2025) [4K DV]</li><li data-f=island><i>#EXTINF:-1,</i>4K-EN - Salt &amp; Stone (2025)</li><li data-f=deepfield><i>#EXTINF:-1,</i>Deep Field (2026) [4K DV]</li><li data-f=secondmoon><i>#EXTINF:-1,</i>4K-EN - Second Moon (2025)</li><li data-f=comet><i>#EXTINF:-1,</i>SE | Little Comet (2025)</li><li data-f=meridian><i>#EXTINF:-1,</i>Red Meridian (2026)</li><li data-f=northern class=on><i>#EXTINF:-1,</i>SE | Northern Silence (2025)</li><li><i>#EXTINF:-1,</i>UK: SUMMIT SPORT 1 4K</li><li data-f=keeper><i>#EXTINF:-1,</i>The Last Keeper (2023)</li><li data-f=ember><i>#EXTINF:-1,</i>4K-EN - Ember Road (2024)</li><li data-f=island><i>#EXTINF:-1,</i>SE | Salt &amp; Stone (2025)</li><li data-f=meridian><i>#EXTINF:-1,</i>Red Meridian (2026) [4K DV]</li><li data-f=deepfield><i>#EXTINF:-1,</i>4K-EN - Deep Field (2026)</li><li data-f=comet><i>#EXTINF:-1,</i>Little Comet (2025)</li><li data-f=secondmoon><i>#EXTINF:-1,</i>Second Moon (2025)</li><li data-f=keeper><i>#EXTINF:-1,</i>4K-EN - The Last Keeper (2023)</li><li><i>#EXTINF:-1,</i>UK: LANTERN FILM 4K</li><li data-f=ember><i>#EXTINF:-1,</i>Ember Road (2024)</li><li data-f=island><i>#EXTINF:-1,</i>Salt &amp; Stone (2025)</li><li data-f=deepfield><i>#EXTINF:-1,</i>Deep Field (2026)</li><li data-f=northern class=on><i>#EXTINF:-1,</i>Northern Silence (2025)</li><li><i>#EXTINF:-1,</i>SE: AURORA 2 HD</li><li><i>#EXTINF:-1,</i>EN - A Quiet Orbit (2024)</li><li><i>#EXTINF:-1,</i>Harbour of Glass (2025)</li><li><i>#EXTINF:-1,</i>EN - Nine Bridges (2023)</li><li><i>#EXTINF:-1,</i>UK: HARBOUR NEWS HD</li></ol></div>
+    <div><ul class="films"><li><button type="button" data-f="northern" aria-pressed="true"><picture><source type="image/avif" srcset="/assets/img/film-northern-180.avif 180w, /assets/img/film-northern-360.avif 360w" sizes="(max-width: 700px) 132px, 170px"><img src="/assets/img/film-northern-360.webp" srcset="/assets/img/film-northern-180.webp 180w, /assets/img/film-northern-360.webp 360w" sizes="(max-width: 700px) 132px, 170px" width="800" height="1200" alt="" decoding="async" loading="lazy"></picture><b>Northern Silence</b><span>2025 · 4 versions</span></button></li><li><button type="button" data-f="meridian" aria-pressed="false"><picture><source type="image/avif" srcset="/assets/img/film-meridian-180.avif 180w, /assets/img/film-meridian-360.avif 360w" sizes="(max-width: 700px) 132px, 170px"><img src="/assets/img/film-meridian-360.webp" srcset="/assets/img/film-meridian-180.webp 180w, /assets/img/film-meridian-360.webp 360w" sizes="(max-width: 700px) 132px, 170px" width="800" height="1200" alt="" decoding="async" loading="lazy"></picture><b>Red Meridian</b><span>2026 · 3 versions</span></button></li><li><button type="button" data-f="keeper" aria-pressed="false"><picture><source type="image/avif" srcset="/assets/img/film-keeper-180.avif 180w, /assets/img/film-keeper-360.avif 360w" sizes="(max-width: 700px) 132px, 170px"><img src="/assets/img/film-keeper-360.webp" srcset="/assets/img/film-keeper-180.webp 180w, /assets/img/film-keeper-360.webp 360w" sizes="(max-width: 700px) 132px, 170px" width="800" height="1200" alt="" decoding="async" loading="lazy"></picture><b>The Last Keeper</b><span>2023 · 3 versions</span></button></li><li><button type="button" data-f="island" aria-pressed="false"><picture><source type="image/avif" srcset="/assets/img/film-island-180.avif 180w, /assets/img/film-island-360.avif 360w" sizes="(max-width: 700px) 132px, 170px"><img src="/assets/img/film-island-360.webp" srcset="/assets/img/film-island-180.webp 180w, /assets/img/film-island-360.webp 360w" sizes="(max-width: 700px) 132px, 170px" width="800" height="1200" alt="" decoding="async" loading="lazy"></picture><b>Salt &amp; Stone</b><span>2025 · 3 versions</span></button></li><li><button type="button" data-f="deepfield" aria-pressed="false"><picture><source type="image/avif" srcset="/assets/img/film-deepfield-180.avif 180w, /assets/img/film-deepfield-360.avif 360w" sizes="(max-width: 700px) 132px, 170px"><img src="/assets/img/film-deepfield-360.webp" srcset="/assets/img/film-deepfield-180.webp 180w, /assets/img/film-deepfield-360.webp 360w" sizes="(max-width: 700px) 132px, 170px" width="800" height="1200" alt="" decoding="async" loading="lazy"></picture><b>Deep Field</b><span>2026 · 3 versions</span></button></li><li><button type="button" data-f="secondmoon" aria-pressed="false"><picture><source type="image/avif" srcset="/assets/img/film-secondmoon-180.avif 180w, /assets/img/film-secondmoon-360.avif 360w" sizes="(max-width: 700px) 132px, 170px"><img src="/assets/img/film-secondmoon-360.webp" srcset="/assets/img/film-secondmoon-180.webp 180w, /assets/img/film-secondmoon-360.webp 360w" sizes="(max-width: 700px) 132px, 170px" width="800" height="1200" alt="" decoding="async" loading="lazy"></picture><b>Second Moon</b><span>2025 · 2 versions</span></button></li><li><button type="button" data-f="comet" aria-pressed="false"><picture><source type="image/avif" srcset="/assets/img/film-comet-180.avif 180w, /assets/img/film-comet-360.avif 360w" sizes="(max-width: 700px) 132px, 170px"><img src="/assets/img/film-comet-360.webp" srcset="/assets/img/film-comet-180.webp 180w, /assets/img/film-comet-360.webp 360w" sizes="(max-width: 700px) 132px, 170px" width="800" height="1200" alt="" decoding="async" loading="lazy"></picture><b>Little Comet</b><span>2025 · 2 versions</span></button></li><li><button type="button" data-f="ember" aria-pressed="false"><picture><source type="image/avif" srcset="/assets/img/film-ember-180.avif 180w, /assets/img/film-ember-360.avif 360w" sizes="(max-width: 700px) 132px, 170px"><img src="/assets/img/film-ember-360.webp" srcset="/assets/img/film-ember-180.webp 180w, /assets/img/film-ember-360.webp 360w" sizes="(max-width: 700px) 132px, 170px" width="800" height="1200" alt="" decoding="async" loading="lazy"></picture><b>Ember Road</b><span>2024 · 2 versions</span></button></li></ul><p class="note point">Point at a film to see the rows it came from.</p><p class="note touch">Tap a film to see the rows it came from.</p></div>
+  </div>
+</section>
 
-      <div class="grid">
-        <div class="card">
-          <h3>Instant iCloud Sync</h3>
-          <p>Set up your playlist once on iPhone. Svala securely syncs your sources to Apple TV within seconds using your private iCloud database.</p>
-        </div>
-        <div class="card">
-          <h3>M3U &amp; Xtream Codes</h3>
-          <p>Full support for standard M3U playlists and Xtream Codes API with fast local caching for smooth browsing.</p>
-        </div>
-        <div class="card">
-          <h3>Native Playback</h3>
-          <p>Hardware-accelerated playback tailored for iOS and tvOS with clean controls, EPG support, and zero clutter.</p>
-        </div>
-      </div>
+<section class="wrap section beside">
+  <div class="words"><h2>Tonight on TV, without the hunt.</h2><p class="lead">The guide shows what is on, what comes next and what you missed. A channel has a page of its own, day by day: forwards as far as the guide goes, and back as far as its archive.</p>
+    <ul class="facts"><li>Start a programme from the beginning, on channels with an archive.</li><li>If a channel drops out, Svala connects again by itself.</li><li>Sports gathers the day’s games and says which of your channels show them. The scores can stay hidden.</li></ul></div>
+  <div class="device off-right lit"><i class="light" style="background-image:url(data:image/webp;base64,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)"></i><div class="pad"><div class="screen"><picture><source type="image/avif" srcset="/assets/img/en/pad-guide-900.avif 900w, /assets/img/en/pad-guide-1500.avif 1500w, /assets/img/en/pad-guide-2200.avif 2200w" sizes="(max-width: 1000px) 105vw, 860px"><img src="/assets/img/en/pad-guide-1500.webp" srcset="/assets/img/en/pad-guide-900.webp 900w, /assets/img/en/pad-guide-1500.webp 1500w, /assets/img/en/pad-guide-2200.webp 2200w" sizes="(max-width: 1000px) 105vw, 860px" width="2420" height="1668" alt="The TV guide on an iPad, with eleven channels and the evening’s programmes." decoding="async" loading="lazy"></picture></div></div></div>
+</section>
 
-      <div class="disclaimer">
-        <strong>Important Notice:</strong> Svala is strictly a media player application. Svala does not provide, host, sell, or include any TV channels, playlists, or media content. Users must supply their own legal content and playlists.
-      </div>
-    </section>
+<section class="wrap section record">
+  <div class="phone"><div class="screen"><picture><source type="image/avif" srcset="/assets/img/en/phone-channel-330.avif 330w, /assets/img/en/phone-channel-660.avif 660w" sizes="(max-width: 700px) 74vw, 320px"><img src="/assets/img/en/phone-channel-660.webp" srcset="/assets/img/en/phone-channel-330.webp 330w, /assets/img/en/phone-channel-660.webp 660w" sizes="(max-width: 700px) 74vw, 320px" width="1206" height="2622" alt="A channel’s page on an iPhone: the programme on now, a red Recording button and the rest of the evening." decoding="async" loading="lazy"></picture></div></div>
+  <div class="words"><h2>Record without a computer.</h2>
+    <ol class="steps"><li><div><h3>Tap Record</h3><p>On the programme, in the guide or while you watch. One evening, or every new episode.</p></div></li><li><div><h3>Svala waits for the end</h3><p>Then it fetches the programme from your provider’s archive. Whole, from its first minute, even if you tapped halfway through.</p></div></li><li><div><h3>Watch when you like</h3><p>On iPhone and iPad the programme is usually a file that plays without a network. On Apple TV it plays from the archive for as long as your provider keeps it.</p></div></li></ol>
+    <p class="note">For channels where your provider keeps an archive, often called catch-up.</p></div>
+</section>
 
-    <!-- Support -->
-    <section id="support">
-      <h2>Support</h2>
-      <p class="section-subtitle">Need help setting up Svala or have a question?</p>
+<section class="wrap section carry">
+  <div class="words"><h2><span>Pause on the TV.</span> <span>Carry on in bed.</span></h2><p class="lead">With iCloud on, your sources, your lists and your place in every film follow you between the screens. Add your service once and it is on all of them. Going somewhere without a network? Download the film, or the whole season, to your iPhone or iPad first.</p></div>
+  <div class="lit"><i class="light" style="background-image:url(data:image/webp;base64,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)"></i><div class="phone lying"><div class="screen"><picture><source type="image/avif" srcset="/assets/img/en/phone-player-900.avif 900w, /assets/img/en/phone-player-1600.avif 1600w, /assets/img/en/phone-player-2400.avif 2400w" sizes="(max-width: 1180px) 92vw, 1080px"><img src="/assets/img/en/phone-player-1600.webp" srcset="/assets/img/en/phone-player-900.webp 900w, /assets/img/en/phone-player-1600.webp 1600w, /assets/img/en/phone-player-2400.webp 2400w" sizes="(max-width: 1180px) 92vw, 1080px" width="2622" height="1206" alt="The film Northern Silence playing on an iPhone held sideways, with the timeline, sound, subtitles and versions." decoding="async" loading="lazy"></picture></div></div></div>
+</section>
 
-      <div class="content-box">
-        <h3>Contact Us</h3>
-        <p>
-          For technical support, bug reports, or general inquiries, please email us at
-          <a href="mailto:support@svalatv.com">support@svalatv.com</a>. We typically respond within 1–2 business days.
-        </p>
+<section class="wrap section beside left">
+  <div class="device off-left lit"><i class="light" style="background-image:url(data:image/webp;base64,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)"></i><div class="tv"><div class="screen"><picture><source type="image/avif" srcset="/assets/img/en/tv-kids-860.avif 860w, /assets/img/en/tv-kids-1500.avif 1500w, /assets/img/en/tv-kids-2400.avif 2400w" sizes="(max-width: 1000px) 105vw, 860px"><img src="/assets/img/en/tv-kids-1500.webp" srcset="/assets/img/en/tv-kids-860.webp 860w, /assets/img/en/tv-kids-1500.webp 1500w, /assets/img/en/tv-kids-2400.webp 2400w" sizes="(max-width: 1000px) 105vw, 860px" width="3840" height="2160" alt="Home in a child’s profile on Apple TV: the film Little Comet, a smiling comet over sleeping houses." decoding="async" loading="lazy"></picture></div></div></div>
+  <div class="words"><h2>A profile that is only theirs.</h2><p class="lead">You choose the categories and titles a child may see. Nothing else is in that profile: not in the lists, not in Search. A PIN keeps the rest closed.</p>
+    <dl class="facts"><div><dt>Time per day</dt><dd>One for weekdays and one for the weekend. Pausing does not count.</dd></div><div><dt>Bedtime</dt><dd>Nothing plays between the two times you set.</dd></div><div><dt>A little longer</dt><dd>Fifteen minutes, or the rest of the day. With your PIN.</dd></div></dl></div>
+</section>
 
-        <h3>Common Questions</h3>
-        <ul>
-          <li><strong>How do I sync my playlist to Apple TV?</strong> Make sure you are signed into the same Apple ID with iCloud enabled on both your iPhone and Apple TV. Sources added on iPhone appear automatically on Apple TV.</li>
-          <li><strong>Does Svala include any channels?</strong> No. Svala is a bring-your-own-playlist player and does not provide any content.</li>
-        </ul>
-      </div>
-    </section>
+<section class="wrap section also">
+  <div class="phone"><div class="screen"><picture><source type="image/avif" srcset="/assets/img/en/phone-search-330.avif 330w, /assets/img/en/phone-search-660.avif 660w" sizes="(max-width: 700px) 74vw, 300px"><img src="/assets/img/en/phone-search-660.webp" srcset="/assets/img/en/phone-search-330.webp 330w, /assets/img/en/phone-search-660.webp 660w" sizes="(max-width: 700px) 74vw, 300px" width="1206" height="2622" alt="Search on an iPhone: the misspelt word nothern finds the film Northern Silence." decoding="async" loading="lazy"></picture></div></div>
+  <div class="words"><h2>Also in Svala</h2>
+    <dl class="list"><div><dt>Search that forgives</dt><dd>“Nothern” finds Northern Silence. Actors, genres and years work too.</dd></div><div><dt>Suggestions that stay with you</dt><dd>What you like is worked out on your own device and follows you through your own iCloud.</dd></div><div><dt>Subtitles</dt><dd>From the film itself or from OpenSubtitles.com. Size, colour and timing are yours to set.</dd></div><div><dt>Straight to the story</dt><dd>Skip the intro and the recap. The next episode is offered when the credits begin.</dd></div><div><dt>To the big screen</dt><dd>AirPlay and Chromecast, from iPhone and iPad. Picture in picture too, when Apple’s own player shows the film.</dd></div><div><dt>4K and HDR</dt><dd>When the film has it and your TV can show it.</dd></div><div><dt>Four at once</dt><dd>Up to four channels side by side, if your provider allows it.</dd></div><div><dt>Your order</dt><dd>Several services in one library. Hide categories, number channels, make lists of your own.</dd></div></dl></div>
+</section>
 
-    <!-- Privacy Policy -->
-    <section id="privacy">
-      <h2>Privacy Policy</h2>
-      <p class="section-subtitle">Last updated: December 2026</p>
+<section class="wrap section" id="privacy"><div class="private">
+  <h2>What you watch is none of our business.</h2>
+  <ul><li><strong>No account</strong>You never sign up for anything with us.</li><li><strong>No ads, no tracking</strong>We put no advertising and no analytics in the app, or on this page.</li><li><strong>Your logins stay yours</strong>They are kept in the Keychain and follow you through your own iCloud. You can turn that off.</li><li><strong>Straight from the source</strong>The picture goes from your provider to your screen. It never passes through us.</li></ul>
+  <a class="more" href="/privacy/">Read the privacy policy</a>
+</div></section>
 
-      <div class="content-box">
-        <h3>1. Data Collection</h3>
-        <p>
-          Svala respects your privacy. We do not collect, store, sell, or share any personal data, viewing history, or playlist information on external servers.
-        </p>
+<section class="wrap section need">
+  <div class="words"><h2>What you need</h2><p class="lead">Svala comes without channels, films and playlists, and we do not sell any. Use services and material you have the right to watch.</p></div>
+  <dl class="table"><div><dt>A screen</dt><dd>Apple TV with tvOS 17.4 or later. iPhone or iPad with version 17.4 or later.</dd></div><div><dt>Your own TV service</dt><dd>An Xtream Codes login, an M3U link or a direct stream link. On iPhone and iPad an M3U file works too.</dd></div><div><dt>A guide, if you like</dt><dd>Often it comes with the service. You can also add XMLTV guides of your own, up to six in all.</dd></div></dl>
+</section>
 
-        <h3>2. iCloud Synchronization</h3>
-        <p>
-          If you use iCloud sync, your playlist configurations and app preferences are stored exclusively in your private Apple iCloud (CloudKit) database. The developer has no access to this data.
-        </p>
-
-        <h3>3. Third-Party Services</h3>
-        <p>
-          When you load a playlist or stream media, your device connects directly to the server URL you provided. Svala does not route your streams through any intermediary servers.
-        </p>
-
-        <h3>4. Contact</h3>
-        <p>
-          If you have any questions regarding this Privacy Policy, please contact <a href="mailto:support@svalatv.com">support@svalatv.com</a>.
-        </p>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container">
-      &copy; 2026 Svala. All rights reserved.
-    </div>
-  </footer>
-
+<section class="wrap section ask" id="support">
+  <h2>Questions?</h2><p class="lead">Most answers are on the support page. Otherwise write to us. We normally answer within one or two working days.</p>
+  <a class="mail" href="mailto:support@svalatv.com">support@svalatv.com</a>
+  <a href="/support/">Go to support</a>
+</section>
+</main>
+<footer class="foot"><div class="wrap">
+  <div class="bar"><a class="brand" href="/"><svg viewBox="-32 -22 64 47" aria-hidden="true"><path fill="#f2f0e3" d="M-31-21-5-7.5 5 3.5-6.5 24-9.5.5z"/><path fill="#e0b870" d="M-5-7.5 31-20.5 12.5 11 5 3.5z"/></svg>svala</a>
+    <nav aria-label="At the bottom of the page"><a href="/#features">What it does</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="/sv/" lang="sv" hreflang="sv">Svenska</a></nav></div>
+  <p>Svala is a player. It provides, hosts and sells no TV channels, films, series or playlists. You add content that you have the right to use.</p><p>The films, series, channels and people in the pictures on this site are invented. The pictures are taken in the app.</p><p>Svala uses the TMDB API but is not endorsed or certified by TMDB. Apple TV, iPhone, iPad, AirPlay, iCloud and App Store are trademarks of Apple Inc. Chromecast is a trademark of Google LLC.</p>
+  <p>© 2026 Svala</p>
+</div></footer>
+<script src="/assets/site.js?3f27e1c7" defer></script>
 </body>
 </html>
